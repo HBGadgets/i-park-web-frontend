@@ -1,9 +1,9 @@
 import FormPage from '@/pages/form';
 import NotFound from '@/pages/not-found';
-import path from 'path';
 import { Suspense, lazy } from 'react';
 import { Navigate, Outlet, useRoutes } from 'react-router-dom';
 import Cookies from 'js-cookie';
+import path from 'path';
 
 // 2️⃣ Below your imports, before AppRouter, define:
 function ProtectedRoute({ children }: { children: JSX.Element }) {
@@ -14,6 +14,12 @@ const DashboardLayout = lazy(
   () => import('@/components/layout/dashboard-layout')
 );
 const SignInPage = lazy(() => import('@/pages/auth/signin'));
+const CarBookForm = lazy(() => import('@/pages/carBookForm'));
+const ValleyQR = lazy(() => import('@/pages/valleyQR'));
+const ValetsQR = lazy(
+  () => import('@/pages/IparkPages/Components/Master/valetsQR')
+);
+
 const DashboardPage = lazy(() => import('@/pages/dashboard'));
 const StudentPage = lazy(() => import('@/pages/students'));
 const StudentDetailPage = lazy(
@@ -21,31 +27,26 @@ const StudentDetailPage = lazy(
 );
 const IparkDashboard = lazy(() => import('@/pages/IparkPages/index.tsx'));
 const Hotel = lazy(
-  () =>
-    import('../../../I-Park/src/pages/IparkPages/Components/Master/Hotel/Hotel')
+  () => import('../pages/IparkPages/Components/Master/Hotel/Hotel')
 );
 const HotelBranch = lazy(
-  () =>
-    import(
-      '../../../I-Park/src/pages/IparkPages/Components/Master/HotelBranch/HotelBranch'
-    )
+  () => import('../pages/IparkPages/Components/Master/HotelBranch/HotelBranch')
 );
 const Valet = lazy(
-  () =>
-    import('../../../I-Park/src/pages/IparkPages/Components/Master/Valet/Valet')
+  () => import('../pages/IparkPages/Components/Master/Valet/Valet')
 );
 // ----------------------------------------------------------------------
 const HotelBranchGroup = lazy(
   () =>
     import(
-      '../../../I-Park/src/pages/IparkPages/Components/Master/HotelBranchGroup/HotelBranchGroup'
+      '../pages/IparkPages/Components/Master/HotelBranchGroup/HotelBranchGroup'
     )
 );
 
 const DayWiseVehicle = lazy(
   () =>
     import(
-      '../../../I-Park/src/pages/IparkPages/Components/Report/DayWiseVehicle/DayWiseVehicle'
+      '../pages/IparkPages/Components/Report/DayWiseVehicle/DayWiseVehicle'
     )
 );
 export default function AppRouter() {
@@ -88,8 +89,8 @@ export default function AppRouter() {
           // index: true
         },
         {
-          path: '/Valet',
-          element: <Valet />
+          path: '/ValetsQR',
+          element: <ValetsQR />
           // index: true
         },
         {
@@ -131,6 +132,14 @@ export default function AppRouter() {
     {
       path: '*',
       element: <Navigate to="/404" replace />
+    },
+    {
+      path: '/carbook',
+      element: <CarBookForm />
+    },
+    {
+      path: '/valleyQR',
+      element: <ValleyQR />
     }
   ];
 
